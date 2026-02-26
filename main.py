@@ -77,13 +77,15 @@ model.Add(sum(grids['stem'][i][j] for i in range(n) for j in range(n)) >= 1)
 solver = cp_model.CpSolver()
 status = solver.Solve(model)
 if status == cp_model.OPTIMAL or status == cp_model.FEASIBLE:
+    grid = []
     for i in range(n):
+        row = []
         for j in range(n):
-            cell_value = None
             for key in grids:
                 if solver.Value(grids[key][i][j]) == 1:
-                    cell_value = key[0].upper()  
-                    # Use the first letter of the key as the cell value
+                    row.append(key[0].upper())
                     break
-            print(cell_value, end=' ')
-        print()
+        grid.append(row)
+
+    for row in grid:
+        print(' '.join(row))
